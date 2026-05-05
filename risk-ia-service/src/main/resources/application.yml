@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: risk-ia-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ledger_db} # Usaremos o mesmo banco por enquanto, mas tabelas diferentes
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:admin}
+
+  jpa:
+    hibernate:
+      ddl-auto: update # A IA cria suas tabelas de análise automaticamente
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: risk-analysis-group
+      auto-offset-reset: earliest
+      # Camada de proteção contra erros de serialização
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        # Define quem realmente faz o trabalho de ler o JSON
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        # Confia no pacote onde seu record está agora
+        spring.json.trusted.packages: "com.elite.finance.common.event"
+        # Mapeamento forçado para garantir que mensagens antigas sejam lidas corretamente
+        spring.json.value.default.type: "com.elite.finance.common.event.TransactionEvent"
+        spring.json.use.type.headers: false
+
+server:
+  port: 8082 # Porta distinta do Ledger (8081)

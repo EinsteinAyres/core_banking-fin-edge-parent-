@@ -1,0 +1,64 @@
+# ### MAVEN ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# Evita enviar o wrapper do Maven se você não o utiliza explicitamente
+.mvn/wrapper/maven-wrapper.jar
+
+# ### IDE - INTELLIJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+gen/
+
+# ### IDE - ECLIPSE ###
+.metadata
+bin/
+tmp/
+.tmp
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.classpath
+.project
+.factorypath
+
+# ### SISTEMA OPERACIONAL ###
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ### LOGS & TEMPORÁRIOS ###
+*.log
+logs/
+*.temp
+*.tmp
+
+# ### DOCKER ###
+# Se você tiver volumes locais montados, evite subir os dados do banco
+postgres_data/
+kafka_data/
+
+# ### SEGURANÇA ###
+# Jamais suba arquivos que contenham segredos ou chaves
+*.jks
+*.p12
+*.pem
+*.key
+.env
